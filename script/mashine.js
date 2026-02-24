@@ -7,7 +7,7 @@ function addBadgeR() {
     status.classList.add('font-bold')
 }
 
-function addBadgeE(){
+function addBadgeE() {
     const statusDiv = document.getElementById('status-div')
     const status = document.getElementById('status')
     status.innerText = 'Interview'

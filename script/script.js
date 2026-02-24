@@ -34,15 +34,15 @@ function toggleStyle(id) {
     selected.classList.add('btn-accent')
     selected.classList.remove('btn-outline')
 
-    if (id == 'interview-btn'){
+    if (id == 'interview-btn') {
         cardContainer.classList.add('hidden')
         interviewContainer.classList.remove('hidden')
         rejectedContainer.classList.add('hidden')
-    } else if (id == 'all-btn'){
+    } else if (id == 'all-btn') {
         interviewContainer.classList.add('hidden')
         rejectedContainer.classList.add('hidden')
         cardContainer.classList.remove('hidden')
-    } else if (id == 'rejected-btn'){
+    } else if (id == 'rejected-btn') {
         cardContainer.classList.add('hidden')
         interviewContainer.classList.add('hidden')
         rejectedContainer.classList.remove('hidden')
@@ -70,8 +70,8 @@ mainContainer.addEventListener('click', function (event) {
         }
 
         const jobExist = interviewList.find(item => item.info1 === cardInfo.info1)
-        parentNode.querySelector('.info-4').innerText ='Interview'
-    
+        parentNode.querySelector('.info-4').innerText = 'Interview'
+
         if (!jobExist) {
             interviewList.push(cardInfo)
             console.log(interviewList)
@@ -124,7 +124,7 @@ function renderInterview() {
 }
 
 // rejected related work
-mainContainer.addEventListener('click', function(event){
+mainContainer.addEventListener('click', function (event) {
     if (event.target.classList.contains('rejectedBtn')) {
         const parentNode = event.target.parentNode.parentNode
         const info1 = parentNode.querySelector('.info-1').innerText
