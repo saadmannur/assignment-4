@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment-4</title>
+    <!-- tailwind + daisy -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            font-family: "Inter", sans-serif;
+        }
+    </style>
+    <link rel="stylesheet" href="./tailwind.css">
+
+</head>
+
+<body class="bg-base-200">
+    <main id="main-container">
+        <header class=" pt-8">
+            <section class="banner-section border-b pb-8 w-10/12 mx-auto space-y-5">
+                <h1 class="text-[2rem] font-bold">Job Application Tracker</h1>
+                <div class="grid grid-cols-3 gap-5">
+                    <div class="bg-base-100 rounded-xl p-8 border space-y-2">
+                        <h2>Total</h2>
+                        <p id="total">0</p>
+                    </div>
+                    <div class="bg-base-100 rounded-xl p-8 border space-y-2">
+                        <h2>Interview</h2>
+                        <p id="interview" class="text-green-500">0</p>
+                    </div>
+                    <div class="bg-base-100 rounded-xl p-8 border space-y-2">
+                        <h2>Rejected</h2>
+                        <p id="rejected" class="text-red-500">0</p>
+                    </div>
+                </div>
+            </section>
+        </header>
+
+        <section class=" w-10/12 mx-auto py-6">
+            <div class="flex justify-between">
+                <div class="">
+                    <h2>Available Jobs</h2>
+                </div>
+                <div class="">
+                    <p><span>8</span> jobs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- button section -->
+        <section class=" button-section w-10/12 mx-auto py-6 space-x-2">
+            <button onclick="toggleStyle('all-btn')" id="all-btn" class="btn btn-accent rounded-md">All</button>
+            <button onclick="toggleStyle('interview-btn')" id="interview-btn"
+                class="btn btn-accent btn-outline rounded-md">Interview</button>
+            <button onclick="toggleStyle('rejected-btn')" id="rejected-btn"
+                class="btn btn-accent btn-outline rounded-md">Rejected</button>
+        </section>
+
+        <!-- interview container -->
+        <section id="interview-container" class="w-10/12 mx-auto space-y-5 hidden">
+
+        </section>
+        <!-- rejected container -->
+        <section id="rejected-container" class="w-10/12 mx-auto space-y-5 hidden">
+
+        </section>
+
+        <!-- card section -->
+        <section id="card-container" class="card-section  w-10/12 mx-auto space-y-5">
+
+            <div id="job-card-1" class="card-1 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">Mobile First Corp</h2>
+                        <p class="info-2 text-gray-500">React Native Developer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Build cross-platform mobile applications using React Native. Work on
+                        products used
+                        by millions of users worldwide.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <div id="job-card-2" class="card-2 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">WebFlow Agency</h2>
+                        <p class="info-2 text-gray-500">Web Designer & Developer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">Los Angeles, CA
+                •
+                Part-time
+                •
+                $80,000 - $120,000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design
+                    trends.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <div id="job-card-3" class="card-2 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">DataViz Solutions</h2>
+                        <p class="info-2 text-gray-500">Data Visualization Specialist</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">Boston, MA
+                •
+                Full-time
+                •
+                $125,000 - $165,000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.
+</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <div id="job-card-4" class="card-4 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">CloudFirst Inc</h2>
+                        <p class="info-2 text-gray-500">Backend Developer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">Seattle, WA
+                •
+                Full-time
+                •
+                $140,000 - $190,000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud
+                    infrastructure.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <div id="job-card-5" class="card-5 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">Innovation Labs</h2>
+                        <p class="info-2 text-gray-500">UI/UX Engineer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">Austin, TX
+                •
+                Full-time
+                •
+                $110,000 - $150,000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development
+                    expertise required.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <div id="job-card-6" class="card-6 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">MegaCorp Solutions</h2>
+                        <p class="info-2 text-gray-500">JavaScript Developer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">New York, NY
+                •
+                Full-time
+                •
+                $130,000 - $170,00</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health
+                    insurance, and professional development opportunities.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <div id="job-card-7" class="card-7 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">StartupXYZ</h2>
+                        <p class="info-2 text-gray-500">Full Stack Engineer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">Remote
+                •
+                Full-time
+                •
+                $120,000 - $160,0000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits
+                    and equity package included.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <div id="job-card-8" class="card-8 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">TechCorp Industries</h2>
+                        <p class="info-2 text-gray-500">Senior Frontend Developer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">San Francisco, CA
+                •
+                Full-time
+                •
+                $130,000 - $175,000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div>
+            <!-- <div id="job-card-1" class="card-1 bg-base-100 p-10 space-y-6 rounded-xl">
+                <div class=" job-info flex justify-between">
+                    <div>
+                        <h2 class="info-1 text-2xl font-bold py-2">Mobile First Corp</h2>
+                        <p class="info-2 text-gray-500">React Native Developer</p>
+                    </div>
+                    <div class="">
+                        <button class="border w-[40px] h-[40px] text-center rounded-full"><i
+                                class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+                <p class="info-3 text-gray-500 job-info-2">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <div class="job-info-3">
+                    <div id="status-div" class="w-32 h-10 bg-base-300 rounded-sm">
+                        <p id="status" class="info-4 text-center p-2">NOT APPLIED</p>
+                    </div>
+                    <p class="info-5 text-gray-500">Build cross-platform mobile applications using React Native. Work on
+                        products used
+                        by millions of users worldwide.</p>
+                </div>
+                <div class="space-x-2 job-info-4">
+                    <button onclick="addBadgeE()" id="interview-btn-1"
+                        class="interviewBtn btn btn-success btn-outline rounded-md">Interview</button>
+                    <button onclick="addBadgeR()" id="rejected-btn-1"
+                        class="rejectedBtn btn btn-error btn-outline rounded-md">Rejected</button>
+                </div>
+            </div> -->
+            
+        </section>
+
+    </main>
+    <script src="mashine.js"></script>
+    <script src="script/script.js"></script>
+    
+</body>
+
+</html>
